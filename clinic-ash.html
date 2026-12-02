@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Дентал Плюс — клиника восстановления улыбки</title>
+<style>
+:root{--bg:#13100e;--card:#1d1815;--ink:#f1e8da;--mut:#a79b8c;--ac:#ff7a2f;--ac2:#ffb347;--line:#352a20;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(ellipse at 50% 110%,#3a1e10 0,var(--bg) 60%);background-attachment:fixed;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;min-height:100vh}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#ash{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(19,16,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);animation:down 1s ease both}
+@keyframes down{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+.logo{font-weight:800;font-size:19px;color:var(--ink);text-decoration:none}.logo b{color:var(--ac)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:8px 12px;border-radius:999px;color:var(--mut);text-decoration:none;font-size:15px;transition:.4s}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a.on{background:var(--ac);color:#1a0d05}
+main{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.page{display:none}.page.show{display:block;animation:pg 1s ease both}
+@keyframes pg{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center;min-height:62vh}
+@media(max-width:720px){.hero{grid-template-columns:1fr}}
+h1{font-size:clamp(30px,6vw,50px);line-height:1.1;margin:0 0 14px;background:linear-gradient(90deg,var(--ink),var(--ac2),var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(24px,4vw,34px);margin:0 0 10px}
+p{color:var(--mut);margin:0 0 14px}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;background:var(--ac);color:#1a0d05;text-decoration:none;font-weight:700;border:0;font-size:16px;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 0 24px -6px var(--ac);animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 34px 0 var(--ac)}}
+.btn:hover{transform:translateY(-3px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.card{background:rgba(29,24,21,.85);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .4s,border-color .4s,box-shadow .4s}
+.card:hover{transform:translateY(-6px);border-color:var(--ac);box-shadow:0 14px 30px -18px var(--ac)}
+.card h3{margin:0 0 6px;font-size:18px}.pr{color:var(--ac2);font-weight:700}
+.show .rv{animation:rv 1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*130ms + 300ms)}
+@keyframes rv{from{opacity:0;transform:translateY(26px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.jw{position:relative;width:100%;max-width:460px;margin:0 auto}
+.jw svg,.jw canvas{display:block;width:100%;height:auto}
+.jw canvas{position:absolute;inset:0;pointer-events:none}
+.pile{fill:url(#none);fill:#3b342d}
+.lb{font-size:10px;fill:#c9b896;opacity:0;transition:opacity 1.5s}
+.done .lb{opacity:.85}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px}
+.stats b{display:block;font-size:30px;color:var(--ac)}
+.av{width:84px;height:84px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(135deg,var(--ac),#6b2a0c);display:grid;place-items:center;color:#fff;font-size:26px;font-weight:700}
+.doc{text-align:center}
+form{display:grid;gap:12px;max-width:440px}
+input,select{padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus{outline:2px solid var(--ac)}
+.ok{display:none;color:var(--ac2);font-weight:600}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<canvas id="ash"></canvas>
+<header>
+<a class="logo" href="#home">Дентал<b>Плюс</b></a>
+<nav><a href="#home">Главная</a><a href="#services">Услуги</a><a href="#doctors">Врачи</a><a href="#contacts">Запись</a></nav>
+</header>
+<main>
+
+<section class="page" id="home">
+<div class="hero">
+<div>
+<h1 class="rv" style="--d:0">Восстанавливаем улыбку из пепла</h1>
+<p class="rv" style="--d:1">Сложные случаи, утраченные зубы, повреждённая челюсть — вернём функцию и красоту бережно и без боли.</p>
+<a class="btn rv" style="--d:2" href="#contacts">Записаться на приём</a>
+<div class="stats rv" style="--d:3"><div><b>15</b>лет опыта</div><div><b>12 000+</b>пациентов</div><div><b>98%</b>успешных имплантаций</div></div>
+</div>
+<div class="jw" data-mode="rise"><svg viewBox="0 0 400 300" role="img" aria-label="Анатомическая нижняя челюсть"></svg><canvas></canvas></div>
+</div>
+</section>
+
+<section class="page" id="services">
+<div class="hero" style="min-height:0">
+<div><h2 class="rv" style="--d:0">Наши услуги</h2><p class="rv" style="--d:1">Челюсть собирается из праха частица за частицей — так же бережно мы восстанавливаем вашу улыбку.</p></div>
+<div class="jw" data-mode="assemble"><svg viewBox="0 0 400 300" role="img" aria-label="Анатомическая нижняя челюсть"></svg><canvas></canvas></div>
+</div>
+<div class="grid">
+<div class="card rv" style="--d:2"><h3>Лечение кариеса</h3><p>Безболезненно, с современной анестезией.</p><span class="pr">от 3 500 ₽</span></div>
+<div class="card rv" style="--d:3"><h3>Имплантация</h3><p>Надёжные импланты с гарантией.</p><span class="pr">от 38 000 ₽</span></div>
+<div class="card rv" style="--d:4"><h3>Костная пластика</h3><p>Восстановим объём костной ткани.</p><span class="pr">от 25 000 ₽</span></div>
+<div class="card rv" style="--d:5"><h3>Брекеты и элайнеры</h3><p>Исправим прикус в любом возрасте.</p><span class="pr">от 45 000 ₽</span></div>
+<div class="card rv" style="--d:6"><h3>Отбеливание</h3><p>Белоснежная улыбка за один визит.</p><span class="pr">от 9 000 ₽</span></div>
+<div class="card rv" style="--d:7"><h3>Детская стоматология</h3><p>Игровой формат, без слёз.</p><span class="pr">от 2 500 ₽</span></div>
+</div>
+</section>
+
+<section class="page" id="doctors">
+<div class="hero" style="min-height:0">
+<div><h2 class="rv" style="--d:0">Наши врачи</h2><p class="rv" style="--d:1">Опытные специалисты, которые знают анатомию челюсти до мелочей и внимательно слушают пациента.</p></div>
+<div class="jw" data-mode="ember"><svg viewBox="0 0 400 300" role="img" aria-label="Анатомическая нижняя челюсть"></svg><canvas></canvas></div>
+</div>
+<div class="grid">
+<div class="card doc rv" style="--d:2"><div class="av">АК</div><h3>Анна Кравцова</h3><p>Терапевт, 12 лет стажа</p></div>
+<div class="card doc rv" style="--d:3"><div class="av">ДС</div><h3>Дмитрий Соколов</h3><p>Хирург-имплантолог, 15 лет</p></div>
+<div class="card doc rv" style="--d:4"><div class="av">МЛ</div><h3>Мария Лебедева</h3><p>Ортодонт, 9 лет стажа</p></div>
+</div>
+</section>
+
+<section class="page" id="contacts">
+<h2 class="rv" style="--d:0">Запись на приём</h2>
+<p class="rv" style="--d:1">Оставьте контакты — мы перезвоним в течение 15 минут.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));align-items:start">
+<form class="rv" style="--d:2" id="f">
+<input required placeholder="Ваше имя">
+<input required type="tel" placeholder="Телефон">
+<select><option>Консультация</option><option>Лечение</option><option>Имплантация</option><option>Костная пластика</option></select>
+<button class="btn" type="submit">Отправить</button>
+<div class="ok" id="ok">Спасибо! Мы скоро свяжемся с вами.</div>
+</form>
+<div class="card rv" style="--d:3"><h3>Контакты</h3><p>Ежедневно с 9:00 до 21:00<br>+7 (000) 000-00-00<br>ул. Примерная, 10</p></div>
+</div>
+</section>
+
+</main>
+<footer>© 2026 Дентал Плюс. Все права защищены.</footer>
+<script>
+const NS="http://www.w3.org/2000/svg",reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const BONE="M50 122 L205 132 C215 100 220 60 226 38 C240 42 252 60 256 82 C262 70 272 52 284 48 C296 46 300 60 292 76 C300 120 312 170 306 212 C300 232 280 240 250 241 L110 236 C70 232 44 210 40 182 C38 160 44 140 50 122Z";
+const T=[[60,13,27],[74,13,27],[92,16,32],[112,17,25],[131,17,25],[156,26,22],[184,26,22]];
+const ry=x=>122+(x-50)*.0645;
+let crowns="",roots="",teethD="";
+T.forEach(([x,w,h],i)=>{const y=ry(x),r=Math.round(w*.35);
+crowns+=`<rect class="tt" x="${x-w/2}" y="${y-h}" width="${w}" height="${h+3}" rx="${r}"/>`;
+teethD+=`M${x-w/2} ${y-h}h${w}v${h+3}h${-w}Z`;
+roots+=i>4?`<path d="M${x-w/2} ${y} L${x-w/4} ${y+34} L${x} ${y+8} L${x+w/4} ${y+34} L${x+w/2} ${y}Z"/>`:`<path d="M${x-w/2+2} ${y} L${x} ${y+34} L${x+w/2-2} ${y}Z"/>`});
+function build(box,id){
+const s=box.querySelector("svg");
+s.innerHTML=`<defs>
+<linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ecdb"/><stop offset="1" stop-color="#b9a681"/></linearGradient>
+<linearGradient id="mg${id}" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="0" y2="0"><stop id="a${id}" offset="0" stop-color="#fff"/><stop id="b${id}" offset="0" stop-color="#000"/></linearGradient>
+<mask id="mk${id}"><rect width="400" height="300" fill="url(#mg${id})"/></mask>
+<filter id="f${id}" x="-15%" y="-15%" width="130%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="d${id}" in="SourceGraphic" in2="n" scale="0"/></filter>
+<filter id="bl"><feGaussianBlur stdDeviation="6"/></filter></defs>
+<ellipse class="pile" cx="200" cy="272" rx="165" ry="20" filter="url(#bl)"/>
+<g id="p${id}"><ellipse class="pile" cx="130" cy="262" rx="60" ry="9" filter="url(#bl)"/><ellipse class="pile" cx="260" cy="264" rx="70" ry="10" filter="url(#bl)"/></g>
+<g id="j${id}" mask="url(#mk${id})"><g filter="url(#f${id})">
+<g fill="#cdbd9a" opacity=".6">${roots}</g>
+<path d="${BONE}" fill="url(#bg${id})" stroke="#8d7b58" stroke-width="2" stroke-linejoin="round"/>
+<path d="M252 150 C220 185 150 195 108 188" fill="none" stroke="#6b5a3b" stroke-width="2" stroke-dasharray="4 4" opacity=".5"/>
+<ellipse cx="108" cy="188" rx="5" ry="3.5" fill="#6b5a3b"/><ellipse cx="252" cy="148" rx="4" ry="6" fill="#6b5a3b"/>
+<path d="M290 80 C298 130 300 170 292 205" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<g fill="#fffaf0" stroke="#8d7b58" stroke-width="1.5">${crowns}</g>
+</g></g>
+<text class="lb" x="214" y="30" text-anchor="end">Венечный отросток</text>
+<text class="lb" x="300" y="38">Мыщелок</text>
+<text class="lb" x="314" y="238">Угол</text>
+<text class="lb" x="250" y="188" fill="#4a3d26" style="fill:#4a3d26">Ветвь</text>
+<text class="lb" x="52" y="262">Подбородочное отверстие</text>`;
+box._id=id;box._s=s;
+box._a=s.querySelector("#a"+id);box._b=s.querySelector("#b"+id);box._d=s.querySelector("#d"+id);
+box._j=s.querySelector("#j"+id);box._p=s.querySelector("#p"+id);
+}
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+function setRise(box,e){const f=e*1.35;box._a.setAttribute("offset",clamp(f-.35));box._b.setAttribute("offset",clamp(f));box._d.setAttribute("scale",(70*(1-e)**2).toFixed(1));box._p.style.opacity=(1-.7*e).toFixed(2)}
+function pts(box){
+if(box._pts)return box._pts;
+const c=document.createElement("canvas");c.width=400;c.height=300;const x=c.getContext("2d");
+x.fill(new Path2D(BONE));x.fill(new Path2D(teethD));
+const d=x.getImageData(0,0,400,300).data,a=[];
+for(let j=0;j<300;j+=3)for(let i=0;i<400;i+=3)if(d[(j*400+i)*4+3]>128)a.push([i+Math.random()*2,j+Math.random()*2]);
+for(let i=a.length-1;i>0;i--){const k=Math.random()*(i+1)|0;[a[i],a[k]]=[a[k],a[i]]}
+return box._pts=a.slice(0,1500).map(([tx,ty])=>({tx,ty,sx:Math.random()*400,sy:200+Math.random()*180,dl:Math.random()*.4,w:Math.random()*6.28,r:Math.random()}))}
+function play(box){
+cancelAnimationFrame(box._raf);box.classList.remove("done");
+const mode=box.dataset.mode,dur=reduce?1:({rise:3800,assemble:4800,ember:4600})[mode],t0=performance.now(),cv=box.querySelector("canvas"),cx=cv.getContext("2d");
+const P=mode==="assemble"?pts(box):null;
+function frame(now){
+const p=clamp((now-t0)/dur),e=p*p*(3-2*p);
+if(mode==="assemble"){
+const w=cv.clientWidth||400,k=w/400;cv.width=w;cv.height=w*.75;cx.clearRect(0,0,cv.width,cv.height);
+P.forEach(q=>{const u=clamp((e-q.dl)/.6),v=1-(1-u)**3,sw=(1-u)*14;
+const x=(q.sx+(q.tx-q.sx)*v+Math.sin(q.w+e*7)*sw)*k,y=(q.sy+(q.ty-q.sy)*v+Math.cos(q.w+e*6)*sw)*k;
+cx.fillStyle=u<1?(q.r<.12?"#ff8a3d":"#8c8174"):"#e6dcc6";cx.globalAlpha=(.9)*(1-clamp((e-.8)/.2));cx.fillRect(x,y,2*k,2*k)});
+setRise(box,1);box._d.setAttribute("scale",0);box._p.style.opacity=(1-.7*e).toFixed(2);
+box._j.style.opacity=clamp((e-.6)/.4).toFixed(2);
+}else{
+setRise(box,e);
+if(mode==="ember"){box._s.style.filter=`brightness(${(.3+.7*e).toFixed(2)}) sepia(${(1-e).toFixed(2)}) drop-shadow(0 0 ${(28*(1-e)+4+Math.sin(now/300)*3*(1-e)).toFixed(1)}px rgba(255,110,30,${(.95*(1-e)+.1).toFixed(2)}))`}
+}
+if(p<1)box._raf=requestAnimationFrame(frame);else{box.classList.add("done");cx.clearRect(0,0,cv.width,cv.height)}
+}
+box._raf=requestAnimationFrame(frame)}
+/* фоновый пепел */
+const ac=document.getElementById("ash"),ax=ac.getContext("2d");let W,H,F=[];
+function rs(){W=ac.width=innerWidth;H=ac.height=innerHeight}rs();addEventListener("resize",rs);
+for(let i=0;i<(reduce?0:90);i++)F.push({x:Math.random()*W,y:Math.random()*H,s:1+Math.random()*2.6,v:.15+Math.random()*.5,w:Math.random()*6.28,e:Math.random()<.18});
+(function loop(t){ax.clearRect(0,0,W,H);F.forEach(f=>{f.y-=f.v;f.x+=Math.sin(f.w+t/1800)*.35;if(f.y<-10){f.y=H+10;f.x=Math.random()*W}
+ax.globalAlpha=f.e?.8:.35;ax.fillStyle=f.e?"#ff8a3d":"#a89c8c";if(f.e){ax.shadowColor="#ff6a1a";ax.shadowBlur=8}else ax.shadowBlur=0;ax.fillRect(f.x,f.y,f.s,f.s)});requestAnimationFrame(loop)})(0);
+/* роутинг */
+const boxes=[...document.querySelectorAll(".jw")];boxes.forEach((b,i)=>build(b,i));
+const pages=[...document.querySelectorAll(".page")],links=[...document.querySelectorAll("nav a")];
+function route(){
+const p=document.getElementById((location.hash||"#home").slice(1))||pages[0];
+pages.forEach(x=>x.classList.remove("show"));void p.offsetWidth;p.classList.add("show");
+links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+p.id));
+scrollTo(0,0);const b=p.querySelector(".jw");if(b)setTimeout(()=>play(b),350)}
+addEventListener("hashchange",route);route();
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const o=document.getElementById("ok");o.style.display="block";o.style.animation="pg .8s both";e.target.reset()});
+</script>
+</body>
+</html>
